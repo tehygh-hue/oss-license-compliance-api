@@ -1,0 +1,54 @@
+{
+ "versionKey": {
+  "system": "NPM",
+  "name": "@fortawesome/fontawesome-free",
+  "version": "6.7.2"
+ },
+ "publishedAt": "2024-12-16T21:30:56Z",
+ "isDefault": false,
+ "isDeprecated": false,
+ "deprecatedReason": "",
+ "licenses": [
+  "CC-BY-4.0 AND MIT AND OFL-1.1"
+ ],
+ "advisoryKeys": [],
+ "links": [
+  {
+   "label": "HOMEPAGE",
+   "url": "https://fontawesome.com"
+  },
+  {
+   "label": "ISSUE_TRACKER",
+   "url": "https://github.com/FortAwesome/Font-Awesome/issues"
+  },
+  {
+   "label": "ORIGIN",
+   "url": "https://registry.npmjs.org/@fortawesome%2Ffontawesome-free/6.7.2"
+  },
+  {
+   "label": "SOURCE_REPO",
+   "url": "git+https://github.com/FortAwesome/Font-Awesome.git"
+  }
+ ],
+ "slsaProvenances": [],
+ "attestations": [],
+ "registries": [
+  "https://registry.npmjs.org/"
+ ],
+ "relatedProjects": [
+  {
+   "projectKey": {
+    "id": "github.com/fortawesome/font-awesome"
+   },
+   "relationProvenance": "UNVERIFIED_METADATA",
+   "relationType": "ISSUE_TRACKER"
+  },
+  {
+   "projectKey": {
+    "id": "github.com/fortawesome/font-awesome"
+   },
+   "relationProvenance": "UNVERIFIED_METADATA",
+   "relationType": "SOURCE_REPO"
+  }
+ ]
+}

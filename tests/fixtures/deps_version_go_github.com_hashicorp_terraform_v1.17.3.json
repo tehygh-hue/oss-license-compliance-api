@@ -1,0 +1,34 @@
+{
+ "versionKey": {
+  "system": "GO",
+  "name": "github.com/hashicorp/terraform",
+  "version": "v1.17.3"
+ },
+ "publishedAt": "2026-12-02T12:53:23Z",
+ "isDefault": true,
+ "isDeprecated": false,
+ "deprecatedReason": "",
+ "licenses": [
+  "MPL-2.0",
+  "BSD-3-Clause"
+ ],
+ "advisoryKeys": [],
+ "links": [
+  {
+   "label": "SOURCE_REPO",
+   "url": "https://github.com/hashicorp/terraform"
+  }
+ ],
+ "slsaProvenances": [],
+ "attestations": [],
+ "registries": [],
+ "relatedProjects": [
+  {
+   "projectKey": {
+    "id": "github.com/hashicorp/terraform"
+   },
+   "relationProvenance": "GO_ORIGIN",
+   "relationType": "SOURCE_REPO"
+  }
+ ]
+}

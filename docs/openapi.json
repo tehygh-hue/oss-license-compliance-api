@@ -1,0 +1,567 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Open-Source License Compliance & Copyleft Risk Audit API",
+    "description": "\n**Audit any open-source package for license risk in one call — deterministic 0–100 `license_risk_score`,\na typed `category` (permissive → AGPL / SSPL / BUSL → unknown), a `commercial_safe` verdict for your policy,\nobligations and a CI gate — across npm, PyPI, Go, Maven, Cargo and NuGet.**\n\nOpen-Source License Compliance & Copyleft Risk Audit API sits on top of the **official, keyless\ndeps.dev API** (`api.deps.dev`, Google Open Source Insights) with registry metadata from\n**registry.npmjs.org** and **pypi.org**. You pass an `ecosystem`, a `package` and optionally a\n`version`; the API resolves the license expression, classifies it and tells you what to do:\n\n- **`category`** — `PERMISSIVE` · `WEAK_COPYLEFT` (LGPL, MPL, EPL, CDDL) · `STRONG_COPYLEFT` (GPL, EUPL,\n  OSL) · `NETWORK_COPYLEFT` (AGPL, SSPL, RPL) · `PROPRIETARY_SOURCE_AVAILABLE` (BUSL, Elastic, Commons\n  Clause, PolyForm, CC-BY-NC, UNLICENSED) · `UNKNOWN` (missing / non-standard).\n- **`spdx_licenses[]`** — every canonical SPDX identifier declared (e.g. `[\"GPL-3.0-or-later\", \"MIT\"]`),\n  plus **`effective_license`** — the license that actually applies after electing the least restrictive\n  branch of an `OR` expression (dual-license aware) and applying `WITH <exception>` clauses.\n- **`license_risk_score` (0–100)** + **`risk_band`** (`critical` 80–100 · `high` 60–79 · `medium` 40–59 ·\n  `low` 20–39 · `minimal` 0–19) with an auditable `risk_components` breakdown:\n  `score = clamp(0, 100, base_category_risk + policy_modifier + deprecated_penalty + multi_license_penalty)`\n  - `base_category_risk` (0–85): PERMISSIVE 0 · WEAK_COPYLEFT 30 · STRONG_COPYLEFT 55 · UNKNOWN 50 ·\n    PROPRIETARY_SOURCE_AVAILABLE 70 · NETWORK_COPYLEFT 85\n  - `policy_modifier` (−20…+35): how the category is treated under the selected `policy`\n  - `deprecated_penalty` 15: version marked deprecated / unlisted / yanked\n  - `multi_license_penalty` 5: more than one license term applies together (AND)\n- **`commercial_safe`** (bool) — whether the category is acceptable under the chosen `policy`:\n  - `commercial_saas` (default): PERMISSIVE + WEAK_COPYLEFT allowed; GPL / AGPL / SSPL / source-available /\n    unknown are not commercial-safe\n  - `permissive_only`: only PERMISSIVE is allowed\n  - `internal_only`: PERMISSIVE + WEAK + STRONG allowed (no distribution); network copyleft,\n    source-available and unknown stay flagged\n- **`obligations[]`** — concrete duties for the elected license(s) (retain notices, share LGPL/MPL file\n  modifications, GPL source disclosure, AGPL network source offer, commercial license needed, ...).\n- **`reasons[]`** — why the score is what it is (category, policy modifier, dual-license election, deprecation,\n  supplemental license resolution).\n- **`deprecated` / `deprecated_reason`** — version deprecation from deps.dev, the npm registry and PyPI yanks.\n\n### Endpoints\n\n| Method | Path | operationId (MCP tool name) | Purpose |\n| --- | --- | --- | --- |\n| GET | `/health` | `health_check` | Liveness probe |\n| GET | `/` | `service_index` | Service metadata, scoring model, taxonomy, endpoint list |\n| GET | `/v1/license-check` | `oss_license_check` | License verdict for one `ecosystem:package[@version]` (+ optional transitive overview) |\n| GET | `/v1/audit-dependencies` | `oss_license_audit` | Batch-audit up to 40 dependencies + CI/CD gate (`ci_should_fail`) |\n| GET | `/v1/transitive-scan` | `oss_transitive_license_scan` | Scan a package's dependency tree (max 150 nodes) for copyleft / unknown licenses and conflicts |\n\n### Transitive scan & license conflicts\n\n`/v1/transitive-scan` pulls the dependency graph from deps.dev\n(`/v3/systems/{system}/packages/{pkg}/versions/{version}:dependencies`, nodes with relation\n`SELF` / `DIRECT` / `INDIRECT`), looks up each node's license and returns every node with its\ncategory, score and obligations — capped at **150 nodes** (SELF → DIRECT → INDIRECT). `findings[]`\nreports `NETWORK_COPYLEFT_IN_TREE`, `STRONG_COPYLEFT_IN_TREE` (a copyleft dependency under a permissive\nroot), `SOURCE_AVAILABLE_IN_TREE`, `WEAK_COPYLEFT_IN_TREE`, `UNKNOWN_LICENSE_IN_TREE`,\n`COPYLEFT_LICENSE_MIX` (GPL-2.0-only together with GPL-3.0-only), `DEPRECATED_DEPENDENCY` and\n`LOOKUP_ERROR`. `transitive_license_conflict` is true when a high/critical finding exists.\ndeps.dev publishes dependency graphs for npm and PyPI packages; for other ecosystems the endpoint\nreturns HTTP 200 with `graph_available: false` and the root assessment only.\n\n### Notes and honest limits\n\n- **Informational only — not legal advice.** Classifications are deterministic heuristics over public\n  registry metadata. Dual licenses, custom exceptions, per-version license changes and bundled\n  third-party code can make the registry metadata incomplete. Verify with counsel before shipping.\n- Independent service, not affiliated with Google (deps.dev), npm or the Python Packaging Authority.\n- Every response carries `disclaimer`. Versions must be exact (`4.19.2`, `v1.12.0`); ranges are rejected.\n- Data is live from the keyless public APIs and cached in-process for 5 minutes (configurable).\n- An unknown package/version returns **HTTP 404** (batch: the item is isolated with `status: \"error\"`).\n",
+    "contact": {
+      "name": "Open-Source License Compliance & Copyleft Risk Audit API"
+    },
+    "license": {
+      "name": "Commercial API - RapidAPI / API.market listing"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Current host (RapidAPI / API.market gateway or direct deployment)"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Service index",
+        "description": "Service metadata, version, endpoint list, license taxonomy, scoring model and usage notes.",
+        "operationId": "service_index",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Service Index"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health check",
+        "description": "Liveness probe. Returns status, service name, version and the live source list.",
+        "operationId": "health_check",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Check"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/license-check": {
+      "get": {
+        "tags": [
+          "license-check"
+        ],
+        "summary": "License category, copyleft risk score and obligations for one package version",
+        "description": "Classify the license of one package version and score its copyleft risk under a policy. Pass `ecosystem` (npm, pypi, go, maven, cargo, nuget), `package` (e.g. `express`, `requests`, `github.com/gin-gonic/gin`, `org.apache.commons:commons-lang3`) and optionally `version` (exact version; omit to analyze the latest release — `version_resolution` says which was used). Returns `spdx_licenses[]`, `effective_license`, `category`, `license_risk_score` (0-100), `risk_band`, `commercial_safe` (bool), `obligations[]`, `reasons[]` and `risk_components`. `OR` dual licenses elect the least restrictive alternative (e.g. `GPL-3.0-or-later OR MIT` -> MIT); `AND` combines obligations; `WITH <exception>` relaxes the base license. Deprecated / unlisted / yanked versions add +15. With `include_transitive=true` a compact dependency-tree overview (copyleft findings, worst node, conflict flag) is attached as `transitive`.",
+        "operationId": "oss_license_check",
+        "parameters": [
+          {
+            "name": "ecosystem",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20,
+              "description": "Package ecosystem: npm, pypi, go, maven, cargo or nuget (lower-case).",
+              "examples": [
+                "npm"
+              ],
+              "title": "Ecosystem"
+            },
+            "description": "Package ecosystem: npm, pypi, go, maven, cargo or nuget (lower-case)."
+          },
+          {
+            "name": "package",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 214,
+              "description": "Package name: `express`, `@scope/name`, `requests`, `github.com/gin-gonic/gin`, `org.apache.commons:commons-lang3` (maven: groupId:artifactId), `serde`, `Newtonsoft.Json`.",
+              "examples": [
+                "express"
+              ],
+              "title": "Package"
+            },
+            "description": "Package name: `express`, `@scope/name`, `requests`, `github.com/gin-gonic/gin`, `org.apache.commons:commons-lang3` (maven: groupId:artifactId), `serde`, `Newtonsoft.Json`."
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Exact version to check (e.g. `4.19.2`, `v1.12.0`). Omit to analyze the latest release.",
+              "examples": [
+                "4.19.2"
+              ],
+              "title": "Version"
+            },
+            "description": "Exact version to check (e.g. `4.19.2`, `v1.12.0`). Omit to analyze the latest release."
+          },
+          {
+            "name": "policy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 30,
+              "description": "Usage policy that drives `commercial_safe` and the policy modifier: `commercial_saas` (default), `permissive_only`, `internal_only`.",
+              "examples": [
+                "commercial_saas"
+              ],
+              "default": "commercial_saas",
+              "title": "Policy"
+            },
+            "description": "Usage policy that drives `commercial_safe` and the policy modifier: `commercial_saas` (default), `permissive_only`, `internal_only`."
+          },
+          {
+            "name": "include_transitive",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "When true, attach a compact dependency-tree overview (`transitive`) from the deps.dev dependency graph.",
+              "default": false,
+              "title": "Include Transitive"
+            },
+            "description": "When true, attach a compact dependency-tree overview (`transitive`) from the deps.dev dependency graph."
+          },
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Full license assessment for one package version.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Oss License Check"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audit-dependencies": {
+      "get": {
+        "tags": [
+          "audit-dependencies"
+        ],
+        "summary": "Batch dependency license audit with a CI/CD gate",
+        "description": "Audit up to 40 dependencies in one call. Pass `dependencies` as a comma- or newline-separated list of `ecosystem:package[@version]` entries (e.g. `npm:express@4.19.2,pypi:requests,npm:lodash`). Every item gets the full `/v1/license-check` assessment, sorted by risk score (highest first). The response carries a CI gate: `ci_should_fail` is true when any item's `category` is in `fail_on_categories` (default: the categories that are not commercial-safe under the selected `policy`) or when a dependency could not be resolved and `fail_on_lookup_error=true`. `ci_exit_code` (0/1), `ci_reasons[]`, `policy_violations[]` and `summary` make branching trivial for pipelines and AI agents. A lookup failure is isolated per item (`status: \"error\"`).",
+        "operationId": "oss_license_audit",
+        "parameters": [
+          {
+            "name": "dependencies",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000,
+              "description": "Comma- or newline-separated `ecosystem:package[@version]` entries. Up to 40 unique entries; exact duplicates are removed and counted in `summary.duplicates_removed`.",
+              "examples": [
+                "npm:express@4.19.2,pypi:requests,npm:lodash@4.17.21,pypi:mysqlclient@2.2.7"
+              ],
+              "title": "Dependencies"
+            },
+            "description": "Comma- or newline-separated `ecosystem:package[@version]` entries. Up to 40 unique entries; exact duplicates are removed and counted in `summary.duplicates_removed`."
+          },
+          {
+            "name": "policy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 30,
+              "description": "Usage policy: `commercial_saas` (default), `permissive_only`, `internal_only`.",
+              "examples": [
+                "commercial_saas"
+              ],
+              "default": "commercial_saas",
+              "title": "Policy"
+            },
+            "description": "Usage policy: `commercial_saas` (default), `permissive_only`, `internal_only`."
+          },
+          {
+            "name": "fail_on_categories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated categories that fail the gate: PERMISSIVE, WEAK_COPYLEFT, STRONG_COPYLEFT, NETWORK_COPYLEFT, PROPRIETARY_SOURCE_AVAILABLE, UNKNOWN. Omit to use the policy default (the categories that are not commercial-safe under the policy). An empty string disables the category gate.",
+              "examples": [
+                "STRONG_COPYLEFT,NETWORK_COPYLEFT,PROPRIETARY_SOURCE_AVAILABLE,UNKNOWN"
+              ],
+              "title": "Fail On Categories"
+            },
+            "description": "Comma-separated categories that fail the gate: PERMISSIVE, WEAK_COPYLEFT, STRONG_COPYLEFT, NETWORK_COPYLEFT, PROPRIETARY_SOURCE_AVAILABLE, UNKNOWN. Omit to use the policy default (the categories that are not commercial-safe under the policy). An empty string disables the category gate."
+          },
+          {
+            "name": "fail_on_lookup_error",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "When true (default), a dependency that cannot be resolved upstream also fails the gate.",
+              "default": true,
+              "title": "Fail On Lookup Error"
+            },
+            "description": "When true (default), a dependency that cannot be resolved upstream also fails the gate."
+          },
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Risk-ranked dependency assessments, summary counts, policy violations and the CI gate decision.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Oss License Audit"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/transitive-scan": {
+      "get": {
+        "tags": [
+          "transitive-scan"
+        ],
+        "summary": "Scan a package's dependency tree for copyleft and unknown licenses",
+        "description": "Resolve the full dependency graph of one package version from deps.dev (`SELF` / `DIRECT` / `INDIRECT` nodes), look up the license of every node and report copyleft, source-available and unknown licenses plus license conflicts. Capped at `max_nodes` (default and maximum 150; SELF -> DIRECT -> INDIRECT order; `truncated` and `total_nodes_in_graph` say whether the tree was cut). Returns `nodes[]` (sorted by risk), `tree_risk_score`, `tree_risk_band`, `worst_category`, `commercial_safe`, `findings[]` and `transitive_license_conflict`. Findings: NETWORK_COPYLEFT_IN_TREE, STRONG_COPYLEFT_IN_TREE (copyleft dependency under a permissive root), SOURCE_AVAILABLE_IN_TREE, WEAK_COPYLEFT_IN_TREE, UNKNOWN_LICENSE_IN_TREE, COPYLEFT_LICENSE_MIX (GPL-2.0-only with GPL-3.0-only), DEPRECATED_DEPENDENCY, LOOKUP_ERROR. Also returns the CI gate (`ci_should_fail`, `ci_exit_code`, `ci_reasons`, `violations[]`) using the same `fail_on_categories` / `fail_on_lookup_error` rules as `/v1/audit-dependencies`. deps.dev publishes dependency graphs for npm and PyPI; for other ecosystems the response is HTTP 200 with `graph_available: false` and the root only.",
+        "operationId": "oss_transitive_license_scan",
+        "parameters": [
+          {
+            "name": "ecosystem",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20,
+              "description": "Package ecosystem: npm, pypi, go, maven, cargo or nuget (lower-case).",
+              "examples": [
+                "npm"
+              ],
+              "title": "Ecosystem"
+            },
+            "description": "Package ecosystem: npm, pypi, go, maven, cargo or nuget (lower-case)."
+          },
+          {
+            "name": "package",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 214,
+              "description": "Root package name (e.g. `express`, `requests`, `@scope/name`).",
+              "examples": [
+                "express"
+              ],
+              "title": "Package"
+            },
+            "description": "Root package name (e.g. `express`, `requests`, `@scope/name`)."
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Exact root version. Omit to scan the latest release.",
+              "examples": [
+                "4.19.2"
+              ],
+              "title": "Version"
+            },
+            "description": "Exact root version. Omit to scan the latest release."
+          },
+          {
+            "name": "policy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 30,
+              "description": "Usage policy: `commercial_saas` (default), `permissive_only`, `internal_only`.",
+              "examples": [
+                "commercial_saas"
+              ],
+              "default": "commercial_saas",
+              "title": "Policy"
+            },
+            "description": "Usage policy: `commercial_saas` (default), `permissive_only`, `internal_only`."
+          },
+          {
+            "name": "max_nodes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 150,
+              "minimum": 1,
+              "description": "Maximum nodes to scan, 1-150 (default 150; SELF, then DIRECT, then INDIRECT).",
+              "default": 150,
+              "title": "Max Nodes"
+            },
+            "description": "Maximum nodes to scan, 1-150 (default 150; SELF, then DIRECT, then INDIRECT)."
+          },
+          {
+            "name": "fail_on_categories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated categories that fail the gate. Omit for the policy default; empty string disables.",
+              "examples": [
+                "STRONG_COPYLEFT,NETWORK_COPYLEFT,PROPRIETARY_SOURCE_AVAILABLE,UNKNOWN"
+              ],
+              "title": "Fail On Categories"
+            },
+            "description": "Comma-separated categories that fail the gate. Omit for the policy default; empty string disables."
+          },
+          {
+            "name": "fail_on_lookup_error",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "When true (default), a dependency node whose license could not be fetched fails the gate.",
+              "default": true,
+              "title": "Fail On Lookup Error"
+            },
+            "description": "When true (default), a dependency node whose license could not be fetched fails the gate."
+          },
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Per-node license assessment, tree-level risk, findings/conflicts and the CI gate decision.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Oss Transitive License Scan"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "health",
+      "description": "Liveness and service info"
+    },
+    {
+      "name": "license-check",
+      "description": "License classification and copyleft risk for one package version"
+    },
+    {
+      "name": "audit-dependencies",
+      "description": "Batch dependency audit with a CI/CD gate decision"
+    },
+    {
+      "name": "transitive-scan",
+      "description": "Dependency-tree license scan for copyleft and unknown licenses"
+    }
+  ]
+}

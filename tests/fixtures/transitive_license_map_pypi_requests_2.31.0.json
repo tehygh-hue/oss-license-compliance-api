@@ -1,0 +1,37 @@
+{
+ "requests@2.31.0": {
+  "licenses": [
+   "Apache-2.0"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "certifi@2026.11.20": {
+  "licenses": [
+   "MPL-2.0"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "charset-normalizer@3.5.3": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "idna@3.22.0": {
+  "licenses": [
+   "BSD-3-Clause"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "urllib3@2.8.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ }
+}

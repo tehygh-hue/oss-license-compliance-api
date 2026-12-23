@@ -1,0 +1,33 @@
+{
+ "name": "express",
+ "version": "5.3.0",
+ "license": "MIT",
+ "deprecated": null,
+ "maintainers": [
+  {
+   "name": "wesleytodd",
+   "email": "wes@wesleytodd.com"
+  },
+  {
+   "name": "jonchurch",
+   "email": "npm@jonchurch.com"
+  },
+  {
+   "name": "ctcpip",
+   "email": "c@labsector.com"
+  },
+  {
+   "name": "ulisesgascon",
+   "email": "ulisesgascondev@gmail.com"
+  },
+  {
+   "name": "sheplu",
+   "email": "jean.burellier@gmail.com"
+  }
+ ],
+ "repository": {
+  "url": "git+https://github.com/expressjs/express.git",
+  "type": "git"
+ },
+ "description": "Fast, unopinionated, minimalist web framework"
+}

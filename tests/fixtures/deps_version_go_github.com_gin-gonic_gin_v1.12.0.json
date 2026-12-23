@@ -1,0 +1,33 @@
+{
+ "versionKey": {
+  "system": "GO",
+  "name": "github.com/gin-gonic/gin",
+  "version": "v1.12.0"
+ },
+ "publishedAt": "2026-02-28T10:10:09Z",
+ "isDefault": true,
+ "isDeprecated": false,
+ "deprecatedReason": "",
+ "licenses": [
+  "MIT"
+ ],
+ "advisoryKeys": [],
+ "links": [
+  {
+   "label": "SOURCE_REPO",
+   "url": "https://github.com/gin-gonic/gin"
+  }
+ ],
+ "slsaProvenances": [],
+ "attestations": [],
+ "registries": [],
+ "relatedProjects": [
+  {
+   "projectKey": {
+    "id": "github.com/gin-gonic/gin"
+   },
+   "relationProvenance": "GO_ORIGIN",
+   "relationType": "SOURCE_REPO"
+  }
+ ]
+}

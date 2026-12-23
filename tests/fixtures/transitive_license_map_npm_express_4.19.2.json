@@ -1,0 +1,499 @@
+{
+ "express@4.19.2": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "accepts@1.3.9": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "array-flatten@1.1.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "async-function@1.0.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "async-generator-function@1.0.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "body-parser@1.20.2": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "bytes@3.1.2": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "call-bind-apply-helpers@1.0.2": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "call-bound@1.0.4": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "content-disposition@0.5.4": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "content-type@1.0.5": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "cookie@0.6.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "cookie-signature@1.0.6": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "debug@2.6.9": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "depd@2.0.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "destroy@1.2.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "dunder-proto@1.0.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "ee-first@1.1.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "encodeurl@1.0.4": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "es-define-property@1.0.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "es-errors@1.3.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "es-object-atoms@1.1.2": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "escape-html@1.0.3": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "etag@1.8.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "finalhandler@1.2.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "forwarded@0.2.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "fresh@0.5.2": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "function-bind@1.1.2": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "generator-function@2.0.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "get-intrinsic@1.3.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "get-proto@1.0.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "gopd@1.2.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "has-symbols@1.1.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "hasown@2.0.4": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "http-errors@2.0.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "iconv-lite@0.4.24": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "inherits@2.0.4": {
+  "licenses": [
+   "ISC"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "ipaddr.js@1.9.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "math-intrinsics@1.1.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "media-typer@0.3.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "merge-descriptors@1.0.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "methods@1.1.2": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "mime@1.6.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "mime-db@1.52.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "mime-types@2.1.35": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "ms@2.0.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "ms@2.1.3": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "negotiator@0.6.5": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "object-inspect@1.14.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "on-finished@2.4.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "parseurl@1.3.3": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "path-to-regexp@0.1.7": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "proxy-addr@2.0.8": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "qs@6.11.0": {
+  "licenses": [
+   "BSD-3-Clause"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "range-parser@1.2.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "raw-body@2.5.2": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "safe-buffer@5.2.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "safer-buffer@2.1.2": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "send@0.18.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "serve-static@1.15.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "setprototypeof@1.2.0": {
+  "licenses": [
+   "ISC"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "side-channel@1.1.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "side-channel-list@1.0.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "side-channel-map@1.0.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "side-channel-weakmap@1.0.2": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "statuses@2.0.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "toidentifier@1.0.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "type-is@1.6.18": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "unpipe@1.0.0": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "utils-merge@1.0.1": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ },
+ "vary@1.1.2": {
+  "licenses": [
+   "MIT"
+  ],
+  "isDeprecated": false,
+  "deprecatedReason": ""
+ }
+}

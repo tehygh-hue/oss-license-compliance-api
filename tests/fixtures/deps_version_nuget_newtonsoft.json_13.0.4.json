@@ -1,0 +1,39 @@
+{
+ "versionKey": {
+  "system": "NUGET",
+  "name": "newtonsoft.json",
+  "version": "13.0.4"
+ },
+ "publishedAt": "2025-09-16T08:13:09Z",
+ "isDefault": true,
+ "isDeprecated": false,
+ "deprecatedReason": "",
+ "licenses": [
+  "MIT"
+ ],
+ "advisoryKeys": [],
+ "links": [
+  {
+   "label": "SOURCE_REPO",
+   "url": "https://github.com/JamesNK/Newtonsoft.Json"
+  },
+  {
+   "label": "HOMEPAGE",
+   "url": "https://www.newtonsoft.com/json"
+  }
+ ],
+ "slsaProvenances": [],
+ "attestations": [],
+ "registries": [
+  "https://api.nuget.org/v3/index.json"
+ ],
+ "relatedProjects": [
+  {
+   "projectKey": {
+    "id": "github.com/jamesnk/newtonsoft.json"
+   },
+   "relationProvenance": "UNVERIFIED_METADATA",
+   "relationType": "SOURCE_REPO"
+  }
+ ]
+}

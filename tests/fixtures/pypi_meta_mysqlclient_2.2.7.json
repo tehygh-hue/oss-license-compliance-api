@@ -1,0 +1,36 @@
+{
+ "info": {
+  "name": "mysqlclient",
+  "version": "2.2.7",
+  "license": "GNU General Public License v2 or later (GPLv2+)",
+  "license_expression": null,
+  "classifiers": [
+   "Development Status :: 5 - Production/Stable",
+   "Environment :: Other Environment",
+   "License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)",
+   "Operating System :: MacOS :: MacOS X",
+   "Operating System :: Microsoft :: Windows :: Windows NT/2000",
+   "Operating System :: OS Independent",
+   "Operating System :: POSIX",
+   "Operating System :: POSIX :: Linux",
+   "Operating System :: Unix",
+   "Programming Language :: C",
+   "Programming Language :: Python",
+   "Programming Language :: Python :: 3",
+   "Programming Language :: Python :: 3.10",
+   "Programming Language :: Python :: 3.11",
+   "Programming Language :: Python :: 3.12",
+   "Programming Language :: Python :: 3.13",
+   "Programming Language :: Python :: 3.8",
+   "Programming Language :: Python :: 3.9",
+   "Topic :: Database",
+   "Topic :: Database :: Database Engines/Servers"
+  ],
+  "yanked": false,
+  "yanked_reason": null,
+  "requires_python": ">=3.8",
+  "author": null,
+  "maintainer": null,
+  "home_page": null
+ }
+}

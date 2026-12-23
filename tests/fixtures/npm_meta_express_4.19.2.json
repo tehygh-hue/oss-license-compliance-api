@@ -1,0 +1,37 @@
+{
+ "name": "express",
+ "version": "4.19.2",
+ "license": "MIT",
+ "deprecated": null,
+ "maintainers": [
+  {
+   "name": "dougwilson",
+   "email": "doug@somethingdoug.com"
+  },
+  {
+   "name": "sheplu",
+   "email": "jean.burellier@gmail.com"
+  },
+  {
+   "name": "blakeembrey",
+   "email": "hello@blakeembrey.com"
+  },
+  {
+   "name": "ulisesgascon",
+   "email": "ulisesgascondev@gmail.com"
+  },
+  {
+   "name": "wesleytodd",
+   "email": "wes@wesleytodd.com"
+  },
+  {
+   "name": "mikeal",
+   "email": "mikeal.rogers@gmail.com"
+  }
+ ],
+ "repository": {
+  "url": "git+https://github.com/expressjs/express.git",
+  "type": "git"
+ },
+ "description": "Fast, unopinionated, minimalist web framework"
+}

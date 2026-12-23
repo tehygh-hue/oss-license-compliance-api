@@ -1,0 +1,62 @@
+{
+ "versionKey": {
+  "system": "PYPI",
+  "name": "pymupdf",
+  "version": "2.3.0"
+ },
+ "publishedAt": "2026-12-18T09:21:42Z",
+ "isDefault": true,
+ "isDeprecated": false,
+ "deprecatedReason": "",
+ "licenses": [
+  "non-standard"
+ ],
+ "advisoryKeys": [],
+ "links": [
+  {
+   "label": "DOCUMENTATION",
+   "url": "https://pymupdf.readthedocs.io/"
+  },
+  {
+   "label": "SOURCE_REPO",
+   "url": "https://github.com/pymupdf/pymupdf"
+  },
+  {
+   "label": "ATTESTATION",
+   "url": "https://pypi.org/integrity/pymupdf/2.3/pymupdf-2.3-cp311-abi3-manylinux_2_28_x86_64.whl/provenance"
+  }
+ ],
+ "slsaProvenances": [],
+ "attestations": [
+  {
+   "type": "https://docs.pypi.org/attestations/publish/v1",
+   "url": "https://pypi.org/integrity/pymupdf/2.3/pymupdf-2.3-cp311-abi3-manylinux_2_28_x86_64.whl/provenance",
+   "verified": true,
+   "sourceRepository": "https://github.com/ArtifexSoftware/aptest",
+   "commit": "52e165b98fa181db8c9b69420dfb9aa0550e19de"
+  }
+ ],
+ "registries": [
+  "https://pypi.org/simple"
+ ],
+ "relatedProjects": [
+  {
+   "projectKey": {
+    "id": "github.com/pymupdf/pymupdf"
+   },
+   "relationProvenance": "UNVERIFIED_METADATA",
+   "relationType": "SOURCE_REPO"
+  },
+  {
+   "projectKey": {
+    "id": "github.com/artifexsoftware/aptest"
+   },
+   "relationProvenance": "PYPI_PUBLISH_ATTESTATION",
+   "relationType": "SOURCE_REPO"
+  }
+ ],
+ "projectStatus": {
+  "status": "active",
+  "reason": ""
+ }
+}

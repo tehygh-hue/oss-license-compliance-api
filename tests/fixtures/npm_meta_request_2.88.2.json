@@ -1,0 +1,29 @@
+{
+ "name": "request",
+ "version": "2.88.2",
+ "license": "Apache-2.0",
+ "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
+ "maintainers": [
+  {
+   "name": "fredkschott",
+   "email": "fkschott@gmail.com"
+  },
+  {
+   "name": "mikeal",
+   "email": "mikeal.rogers@gmail.com"
+  },
+  {
+   "name": "nylen",
+   "email": "jnylen@gmail.com"
+  },
+  {
+   "name": "simov",
+   "email": "simeonvelichkov@gmail.com"
+  }
+ ],
+ "repository": {
+  "url": "git+https://github.com/request/request.git",
+  "type": "git"
+ },
+ "description": "Simplified HTTP request client."
+}

@@ -1,0 +1,43 @@
+{
+ "versionKey": {
+  "system": "MAVEN",
+  "name": "org.apache.commons:commons-lang3",
+  "version": "3.22.0"
+ },
+ "publishedAt": "2026-11-08T14:11:08Z",
+ "isDefault": true,
+ "isDeprecated": false,
+ "deprecatedReason": "",
+ "licenses": [
+  "Apache-2.0"
+ ],
+ "advisoryKeys": [],
+ "links": [
+  {
+   "label": "SOURCE_REPO",
+   "url": "https://gitbox.apache.org/repos/asf/commons-lang.git"
+  },
+  {
+   "label": "ISSUE_TRACKER",
+   "url": "https://issues.apache.org/jira/browse/LANG"
+  },
+  {
+   "label": "HOMEPAGE",
+   "url": "https://commons.apache.org/proper/commons-lang/"
+  }
+ ],
+ "slsaProvenances": [],
+ "attestations": [],
+ "registries": [
+  "https://repo.maven.apache.org/maven2/"
+ ],
+ "relatedProjects": [
+  {
+   "projectKey": {
+    "id": ""
+   },
+   "relationProvenance": "UNVERIFIED_METADATA",
+   "relationType": "ISSUE_TRACKER"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "info": {
+  "name": "pymupdf",
+  "version": "2.3",
+  "license": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License",
+  "license_expression": null,
+  "classifiers": [
+   "Development Status :: 5 - Production/Stable",
+   "Intended Audience :: Developers",
+   "Intended Audience :: Information Technology",
+   "Operating System :: MacOS",
+   "Operating System :: Microsoft :: Windows",
+   "Operating System :: POSIX :: Linux",
+   "Programming Language :: C",
+   "Programming Language :: C++",
+   "Programming Language :: Python :: 3 :: Only",
+   "Programming Language :: Python :: Implementation :: CPython",
+   "Topic :: Multimedia :: Graphics",
+   "Topic :: Software Development :: Libraries",
+   "Topic :: Utilities"
+  ],
+  "yanked": false,
+  "yanked_reason": null,
+  "requires_python": ">=3.11",
+  "author": "Artifex",
+  "maintainer": null,
+  "home_page": null
+ }
+}
