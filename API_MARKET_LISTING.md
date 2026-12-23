@@ -11,7 +11,7 @@ English listing copy for API.market (20% fee, same-day payout, auto-generated MC
 | **Category** | Developer Tools / Security & Compliance (secondary: Legal & Compliance, DevOps) |
 | **Tags** | license compliance, open source license, copyleft, gpl, agpl, lgpl, spdx, license audit, sbom, commercial safe, dependency scan, transitive dependencies, npm, pypi, maven, cargo, nuget, golang, ci/cd, devops, mcp, ai-agent |
 | **OpenAPI spec** | `docs/openapi.json` (OpenAPI 3.1, stable operationIds) |
-| **Base URL for listing** | `https://oss-license-compliance-api.onrender.com` (replace with your Render URL) |
+| **Base URL for listing** | `https://oss-license-compliance-api.onrender.com` |
 | **Health check** | `GET /health` |
 | **Auth** | API.market managed key (the header API.market shows in your dashboard, e.g. `Authorization: Bearer $API_MARKET_KEY`) |
 
