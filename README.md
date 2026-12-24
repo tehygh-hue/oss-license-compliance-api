@@ -16,7 +16,7 @@
 | --- | --- |
 | Base URL | https://oss-license-compliance-api.onrender.com |
 | 헬스 체크 | https://oss-license-compliance-api.onrender.com/health — HTTP 200 `{"status":"ok", ...}` (2026-12-25 실측) |
-| 문서 / OpenAPI | https://oss-license-compliance-api.onrender.com/docs · https://oss-license-compliance-api.onrender.com/openapi.json (저장소 `docs/openapi.json`과 동일) |
+| 문서 / OpenAPI | https://oss-license-compliance-api.onrender.com/docs · https://oss-license-compliance-api.onrender.com/openapi.json (저장소 `docs/openapi.json`이 정본 · 2026-12-25 갱신, 다음 Render 배포 후 라이브 `/openapi.json`에 반영) |
 | API.market | https://api.market/store/workflowrefugee/oss-license-compliance — **In Review** (2026-12-24 재제출 · 승인 전에는 404) |
 | MCP 엔드포인트 | https://prod.api.market/api/mcp/workflowrefugee/oss-license-compliance (API.market 승인 후 활성) |
 | 카탈로그(허브) | https://tehygh-hue.github.io/b2b-api-mcp-hub/#oss-license-compliance |
