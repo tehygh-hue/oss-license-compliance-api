@@ -1,5 +1,7 @@
 # API.market Listing — Open-Source License Compliance & Copyleft Risk Audit API
 
+> Status (2026-12-25): submitted to API.market — **In Review** (re-submitted 2026-12-24). Active plans: **Free trial** $0 · 50 calls / 7 days (HARD) · **Pro** $19/mo · 1,000 · **Ultra** $49/mo · 5,000. Live health: https://oss-license-compliance-api.onrender.com/health · Catalog: https://tehygh-hue.github.io/b2b-api-mcp-hub/#oss-license-compliance
+
 English listing copy for API.market (20% fee, same-day payout, auto-generated MCP endpoint from OpenAPI).
 
 ## Listing fields
@@ -97,7 +99,7 @@ Suggested MCP tool description overrides (if API.market lets you edit them):
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| **Free** | $0 / mo | 20 requests / month | Evaluation, single package lookups |
+| **Free trial** | $0 | 50 calls / 7 days (HARD) | Evaluation, single package lookups |
 | **Pro** | $19 / mo | 1,000 requests / month | Weekly dependency audits, CI jobs, Slack bots |
 | **Ultra** | $49 / mo | 5,000 requests / month | Daily agent polling, full transitive scans, multi-repo audits |
 
@@ -375,7 +377,7 @@ license_risk_score = clamp(0, 100, base_category_risk + policy_modifier + deprec
 1. Create the API → paste **Name**, **Tagline**, **Short description**, **Long description**, tags.
 2. Upload `docs/openapi.json` (spec auto-generates endpoints + MCP tools from `operationId`s).
 3. Set base URL to your Render service (`https://oss-license-compliance-api.onrender.com`) and health check `/health`.
-4. Create plans **Free $0 20/mo · Pro $19 1,000/mo · Ultra $49 5,000/mo**.
+4. Create plans **Free trial $0 50 calls / 7 days HARD · Pro $19 1,000/mo · Ultra $49 5,000/mo**.
 5. (Optional) set `RAPIDAPI_PROXY_SECRET` on Render and require the matching header in the gateway.
 6. Run the example requests above against the gateway and confirm 200s.
 
